@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="all">
+  <title>Argonaut Privacy Policy</title>
+  <style>
+    :root {
+      --ink: #1b1f24;
+      --muted: #57606a;
+      --rule: #d8dee4;
+      --code-bg: #f3f4f6;
+      --accent: #0b5fa5;
+      --maxw: 44rem;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      padding: 3rem 1.25rem 5rem;
+      color: var(--ink);
+      background: #fff;
+      font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    main { max-width: var(--maxw); margin: 0 auto; }
+    h1 {
+      font-size: 1.9rem;
+      line-height: 1.2;
+      margin: 0 0 .25rem;
+      letter-spacing: -0.01em;
+    }
+    .effective {
+      color: var(--muted);
+      font-size: .9rem;
+      margin: 0 0 2rem;
+    }
+    h2 {
+      font-size: 1.2rem;
+      margin: 2.4rem 0 .6rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--rule);
+    }
+    p { margin: 0 0 1rem; }
+    ul { margin: 0 0 1rem; padding-left: 1.3rem; }
+    li { margin: 0 0 .55rem; }
+    code {
+      background: var(--code-bg);
+      padding: .12em .38em;
+      border-radius: 5px;
+      font-size: .88em;
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      word-break: break-word;
+    }
+    a { color: var(--accent); }
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--rule);
+      color: var(--muted);
+      font-size: .85rem;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink: #e6edf3;
+        --muted: #9198a1;
+        --rule: #2d333b;
+        --code-bg: #21262d;
+        --accent: #6cb6ff;
+      }
+      body { background: #0d1117; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Argonaut Privacy Policy</h1>
+    <p class="effective">Effective date: 2026-06-29</p>
+
+    <p>Argonaut is a Chrome extension that submits and tracks Argo deploy workflows for the <code>sothebys/ws-monorepo</code> repository from the GitHub PR commits tab. It has no backend server operated by the developer. This policy describes exactly what the extension reads, stores, and sends.</p>
+
+    <h2>Data the extension accesses</h2>
+    <ul>
+      <li>GitHub PR page content: commit SHAs and the presence-only CI rollup on commit rows, read from the page you are viewing.</li>
+      <li>GitHub repository reads: to show the build signal and the Modified filter, the service worker reads two repository endpoints with your session cookie: <code>commit/{sha}/status-details</code> (CI check status for the commit) and <code>compare/master...{sha}.diff</code> (the commit's diff against master, used to detect which apps your branch changed). These are read for display only, not stored, and not sent to any developer backend.</li>
+      <li>Slack authentication token: when you enable deploy announcements, the extension reads your Slack web token (<code>xoxc</code>) and your team and user identifiers from the Slack web app's local storage, for the configured workspace only.</li>
+      <li>Session authentication: requests to GitHub, Argo (<code>wf.build.sothelabs.com</code>), and Slack reuse your existing browser session cookies via <code>credentials: 'include'</code>. The extension never reads, stores, copies, or logs cookie values.</li>
+    </ul>
+
+    <h2>How the data is used</h2>
+    <ul>
+      <li>Commit SHA, selected app, and target environment (<code>dev</code> or <code>staging</code> only) are sent to the Argo host to submit and poll deploy workflows.</li>
+      <li>The Slack token and an announcement message are sent to <code>slack.com/api</code> to post and update the deploy announcement, when you enable that option.</li>
+    </ul>
+    <p>The extension never sends <code>prod</code> deploys and never constructs requests from page or user input beyond the validated commit SHA, app, and environment values.</p>
+
+    <h2>Your consent and control</h2>
+    <p>The extension reads, sends, or stores data only as part of an action you start. It runs no background collection unrelated to deploying, and there is no developer backend for it to send anything to.</p>
+    <ul>
+      <li>The GitHub and Argo reads above happen when you open the deploy panel on a commit or when you click Deploy or Restore. They support that action and nothing else.</li>
+      <li>Announcing to Slack is off by default. The Slack token is read only after you turn the announce option on and then submit a deploy or restore, only when no valid token is already cached, and only for the configured workspace. The extension reads Slack's own session keys for that workspace, never a blanket scan of browser storage.</li>
+      <li>Turn the announce option off at any time to stop this. While it is off, the Slack token is never read.</li>
+      <li>Deploy preferences and the cached token stay on your device (see Storage below) and are never shared with the developer or any third party.</li>
+    </ul>
+
+    <h2>Storage</h2>
+    <ul>
+      <li>Deploy preferences (selected apps, environment, and the announce, Ready to deploy, Modified, and Deployed first toggles) are kept in <code>chrome.storage</code>, local to your browser.</li>
+      <li>The Slack token is cached only in <code>chrome.storage.session</code>, which is in memory and cleared when the browser restarts. It is never written to disk-backed or synced storage.</li>
+    </ul>
+
+    <h2>Data sharing</h2>
+    <p>The extension sends data only to the GitHub, Argo, and Slack hosts listed above, each over HTTPS using your own authenticated session. There is no developer backend, no analytics, no advertising, and no transfer of data to any other third party. Data is not sold and is not used for any purpose unrelated to deploying and announcing your commits.</p>
+
+    <h2>Limited use</h2>
+    <p>The extension's use of data received from Google APIs and from the Slack web app, including the Slack authentication token and the team and user identifiers, adheres to the Chrome Web Store User Data Policy, including its Limited Use requirements. That data is used only to submit, track, and announce the user's own deploys, is never sold or transferred to third parties, and is never used for any unrelated purpose. There is no remotely hosted code; all extension scripts ship in the package.</p>
+
+    <h2>Contact</h2>
+    <p>For questions about this policy, contact the maintainer through the <code>sothebys/ws-monorepo-argonaut</code> repository.</p>
+
+    <footer>Argonaut is an internal tool for Sotheby's engineering. This page is the privacy policy referenced by the extension's Chrome Web Store listing.</footer>
+  </main>
+</body>
+</html>
